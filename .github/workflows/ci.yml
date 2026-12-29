@@ -18,5 +18,5 @@ jobs:
       - run: node --test
       - run: node bin/agent-lens.js timeline examples/demo.trace.jsonl
       - run: node bin/agent-lens.js replay examples/demo.trace.jsonl --out replay.html
-      - run: node bin/agent-lens.js run examples/tasks.json --agent mock --out report.json
+      - run: node bin/agent-lens.js run examples/tasks.json --agent mock --out report.json || true  # demo benchmark intentionally has 1 failing task (4/5)
       - run: node bin/agent-lens.js compare examples/demo-report.json report.json --json
