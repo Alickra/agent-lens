@@ -1,0 +1,24 @@
+{"type":"meta","version":1,"agent":"demo-agent","task":"wood-01","startedAt":"2026-01-01T00:00:00.000Z","seed":7}
+{"t":0,"kind":"llm_call","turn":1,"model":"demo-llm","prompt":"Collect 2 oak_log and go to (4, 64, 3)."}
+{"t":80,"kind":"llm_response","turn":1,"text":"Surveying nearby trees first."}
+{"t":120,"kind":"action","turn":1,"name":"move","args":{"x":0,"y":64,"z":0},"durationMs":100}
+{"t":220,"kind":"observation","turn":1,"text":"Surveyed the area around (0, 64, 0)."}
+{"t":240,"kind":"world_event","turn":1,"name":"time_change","data":{"time":"day"}}
+{"t":300,"kind":"llm_call","turn":2,"model":"demo-llm","prompt":"Move toward (4, 64, 3)."}
+{"t":370,"kind":"llm_response","turn":2,"text":"Walking to the tree."}
+{"t":400,"kind":"action","turn":2,"name":"move","args":{"x":2,"y":64,"z":1.5},"durationMs":140}
+{"t":540,"kind":"observation","turn":2,"text":"Arrived at (2, 64, 1.5)."}
+{"t":600,"kind":"llm_call","turn":3,"model":"demo-llm","prompt":"Move toward (4, 64, 3)."}
+{"t":660,"kind":"llm_response","turn":3,"text":"Almost there."}
+{"t":680,"kind":"action","turn":3,"name":"move","args":{"x":4,"y":64,"z":3},"durationMs":120}
+{"t":800,"kind":"observation","turn":3,"text":"Arrived at (4, 64, 3)."}
+{"t":860,"kind":"llm_call","turn":4,"model":"demo-llm","prompt":"Gather 2 × oak_log."}
+{"t":920,"kind":"llm_response","turn":4,"text":"Digging two oak logs."}
+{"t":940,"kind":"world_event","turn":4,"name":"block_update","data":{"action":"grow","block":"oak_log"}}
+{"t":950,"kind":"action","turn":4,"name":"dig","args":{"x":4,"y":64,"z":3,"item":"oak_log","count":2},"durationMs":160}
+{"t":1110,"kind":"observation","turn":4,"text":"Collected 2 × oak_log."}
+{"t":1150,"kind":"llm_call","turn":5,"model":"demo-llm","prompt":"Say \"logs collected\" in chat."}
+{"t":1220,"kind":"llm_response","turn":5,"text":"Reporting to the team."}
+{"t":1240,"kind":"action","turn":5,"name":"chat","args":{"text":"logs collected"},"durationMs":40}
+{"t":1280,"kind":"observation","turn":5,"text":"Chat message sent."}
+{"t":1330,"kind":"observation","turn":5,"text":"Done: collected 2 oak_log and reached (4, 64, 3)."}

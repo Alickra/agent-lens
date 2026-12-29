@@ -1,0 +1,1037 @@
+{
+  "version": 1,
+  "generatedAt": null,
+  "agent": "mock",
+  "seed": 0,
+  "tasksFile": "examples/tasks.json",
+  "traceFile": null,
+  "summary": {
+    "total": 5,
+    "passed": 4,
+    "failed": 1,
+    "score": 0.8667,
+    "checksPassed": 10,
+    "checksTotal": 12,
+    "turns": 19,
+    "llmCalls": 19,
+    "actions": 19,
+    "errors": 0
+  },
+  "tasks": [
+    {
+      "id": "wood-01",
+      "goal": "Walk to (4, 64, 3), collect 2 oak_log and say \"logs collected\" in chat.",
+      "seed": 0,
+      "agent": "mock",
+      "status": "pass",
+      "pass": true,
+      "turns": 5,
+      "maxTurns": 8,
+      "llmCalls": 5,
+      "actions": 5,
+      "durationMs": 1317,
+      "errors": [],
+      "checks": [
+        {
+          "type": "final_position",
+          "pass": true,
+          "message": "at (4, 64, 3)",
+          "details": {
+            "expected": {
+              "x": 4,
+              "y": 64,
+              "z": 3
+            },
+            "actual": {
+              "x": 4,
+              "y": 64,
+              "z": 3
+            },
+            "tolerance": 0.75
+          }
+        },
+        {
+          "type": "has_item",
+          "pass": true,
+          "message": "has 2 × oak_log (needed 2)",
+          "details": {
+            "item": "oak_log",
+            "expected": 2,
+            "actual": 2
+          }
+        },
+        {
+          "type": "chat_contains",
+          "pass": true,
+          "message": "chat contains \"logs collected\"",
+          "details": {
+            "text": "logs collected",
+            "caseSensitive": false,
+            "messages": 1
+          }
+        }
+      ],
+      "checksPassed": 3,
+      "checksTotal": 3,
+      "score": 1,
+      "trace": {
+        "meta": {
+          "type": "meta",
+          "version": 1,
+          "agent": "mock",
+          "task": "wood-01",
+          "startedAt": "2026-01-01T00:00:00.000Z",
+          "seed": 0
+        },
+        "events": [
+          {
+            "t": 0,
+            "kind": "llm_call",
+            "turn": 1,
+            "model": "mock-llm",
+            "prompt": "Survey the world around (1.34, 64, 0.15)."
+          },
+          {
+            "t": 49,
+            "kind": "llm_response",
+            "turn": 1,
+            "text": "Plan: Survey the world around (1.34, 64, 0.15)."
+          },
+          {
+            "t": 97,
+            "kind": "action",
+            "turn": 1,
+            "name": "move",
+            "args": {
+              "x": 1.34,
+              "y": 64,
+              "z": 0.15
+            },
+            "durationMs": 113
+          },
+          {
+            "t": 210,
+            "kind": "observation",
+            "turn": 1,
+            "text": "Surveyed the area around (1.34, 64, 0.15)."
+          },
+          {
+            "t": 210,
+            "kind": "world_event",
+            "turn": 1,
+            "name": "time_change",
+            "data": {
+              "time": "day"
+            }
+          },
+          {
+            "t": 232,
+            "kind": "llm_call",
+            "turn": 2,
+            "model": "mock-llm",
+            "prompt": "Move toward (2.48, 64, 1.33)."
+          },
+          {
+            "t": 290,
+            "kind": "llm_response",
+            "turn": 2,
+            "text": "Plan: Move toward (2.48, 64, 1.33)."
+          },
+          {
+            "t": 347,
+            "kind": "action",
+            "turn": 2,
+            "name": "move",
+            "args": {
+              "x": 2.48,
+              "y": 64,
+              "z": 1.33
+            },
+            "durationMs": 184
+          },
+          {
+            "t": 531,
+            "kind": "observation",
+            "turn": 2,
+            "text": "Arrived at (2.48, 64, 1.33)."
+          },
+          {
+            "t": 553,
+            "kind": "llm_call",
+            "turn": 3,
+            "model": "mock-llm",
+            "prompt": "Move toward (4, 64, 3)."
+          },
+          {
+            "t": 590,
+            "kind": "llm_response",
+            "turn": 3,
+            "text": "Plan: Move toward (4, 64, 3)."
+          },
+          {
+            "t": 627,
+            "kind": "action",
+            "turn": 3,
+            "name": "move",
+            "args": {
+              "x": 4,
+              "y": 64,
+              "z": 3
+            },
+            "durationMs": 133
+          },
+          {
+            "t": 760,
+            "kind": "observation",
+            "turn": 3,
+            "text": "Arrived at (4, 64, 3)."
+          },
+          {
+            "t": 788,
+            "kind": "llm_call",
+            "turn": 4,
+            "model": "mock-llm",
+            "prompt": "Gather 2 × oak_log."
+          },
+          {
+            "t": 834,
+            "kind": "llm_response",
+            "turn": 4,
+            "text": "Plan: Gather 2 × oak_log."
+          },
+          {
+            "t": 879,
+            "kind": "world_event",
+            "turn": 4,
+            "name": "block_update",
+            "data": {
+              "action": "grow",
+              "block": "oak_log"
+            }
+          },
+          {
+            "t": 879,
+            "kind": "action",
+            "turn": 4,
+            "name": "dig",
+            "args": {
+              "x": 4,
+              "y": 64,
+              "z": 3,
+              "item": "oak_log",
+              "count": 2
+            },
+            "durationMs": 192
+          },
+          {
+            "t": 1071,
+            "kind": "observation",
+            "turn": 4,
+            "text": "Collected 2 × oak_log."
+          },
+          {
+            "t": 1094,
+            "kind": "llm_call",
+            "turn": 5,
+            "model": "mock-llm",
+            "prompt": "Send chat message: \"logs collected\"."
+          },
+          {
+            "t": 1160,
+            "kind": "llm_response",
+            "turn": 5,
+            "text": "Plan: Send chat message: \"logs collected\"."
+          },
+          {
+            "t": 1225,
+            "kind": "action",
+            "turn": 5,
+            "name": "chat",
+            "args": {
+              "text": "logs collected"
+            },
+            "durationMs": 71
+          },
+          {
+            "t": 1296,
+            "kind": "observation",
+            "turn": 5,
+            "text": "Chat message sent."
+          },
+          {
+            "t": 1317,
+            "kind": "observation",
+            "turn": 5,
+            "text": "Done: Walk to (4, 64, 3), collect 2 oak_log and say \"logs collected\" in chat. — at (4, 64, 3), inventory: 2 × oak_log."
+          }
+        ]
+      }
+    },
+    {
+      "id": "stone-02",
+      "goal": "Collect 3 cobblestone near (-3, 62, 5).",
+      "seed": 0,
+      "agent": "mock",
+      "status": "pass",
+      "pass": true,
+      "turns": 5,
+      "maxTurns": 8,
+      "llmCalls": 5,
+      "actions": 5,
+      "durationMs": 1429,
+      "errors": [],
+      "checks": [
+        {
+          "type": "final_position",
+          "pass": true,
+          "message": "at (-3, 62, 5)",
+          "details": {
+            "expected": {
+              "x": -3,
+              "y": 62,
+              "z": 5
+            },
+            "actual": {
+              "x": -3,
+              "y": 62,
+              "z": 5
+            },
+            "tolerance": 0.75
+          }
+        },
+        {
+          "type": "has_item",
+          "pass": true,
+          "message": "has 3 × cobblestone (needed 3)",
+          "details": {
+            "item": "cobblestone",
+            "expected": 3,
+            "actual": 3
+          }
+        }
+      ],
+      "checksPassed": 2,
+      "checksTotal": 2,
+      "score": 1,
+      "trace": {
+        "meta": {
+          "type": "meta",
+          "version": 1,
+          "agent": "mock",
+          "task": "stone-02",
+          "startedAt": "2026-01-01T00:00:00.000Z",
+          "seed": 0
+        },
+        "events": [
+          {
+            "t": 0,
+            "kind": "llm_call",
+            "turn": 1,
+            "model": "mock-llm",
+            "prompt": "Survey the world around (-5.66, 62, 2.15)."
+          },
+          {
+            "t": 49,
+            "kind": "llm_response",
+            "turn": 1,
+            "text": "Plan: Survey the world around (-5.66, 62, 2.15)."
+          },
+          {
+            "t": 97,
+            "kind": "action",
+            "turn": 1,
+            "name": "move",
+            "args": {
+              "x": -5.66,
+              "y": 62,
+              "z": 2.15
+            },
+            "durationMs": 113
+          },
+          {
+            "t": 210,
+            "kind": "observation",
+            "turn": 1,
+            "text": "Surveyed the area around (-5.66, 62, 2.15)."
+          },
+          {
+            "t": 210,
+            "kind": "world_event",
+            "turn": 1,
+            "name": "time_change",
+            "data": {
+              "time": "day"
+            }
+          },
+          {
+            "t": 232,
+            "kind": "llm_call",
+            "turn": 2,
+            "model": "mock-llm",
+            "prompt": "Move toward (-4.52, 62, 3.33)."
+          },
+          {
+            "t": 290,
+            "kind": "llm_response",
+            "turn": 2,
+            "text": "Plan: Move toward (-4.52, 62, 3.33)."
+          },
+          {
+            "t": 347,
+            "kind": "action",
+            "turn": 2,
+            "name": "move",
+            "args": {
+              "x": -4.52,
+              "y": 62,
+              "z": 3.33
+            },
+            "durationMs": 184
+          },
+          {
+            "t": 531,
+            "kind": "observation",
+            "turn": 2,
+            "text": "Arrived at (-4.52, 62, 3.33)."
+          },
+          {
+            "t": 553,
+            "kind": "llm_call",
+            "turn": 3,
+            "model": "mock-llm",
+            "prompt": "Move toward (-3, 62, 5)."
+          },
+          {
+            "t": 590,
+            "kind": "llm_response",
+            "turn": 3,
+            "text": "Plan: Move toward (-3, 62, 5)."
+          },
+          {
+            "t": 627,
+            "kind": "action",
+            "turn": 3,
+            "name": "move",
+            "args": {
+              "x": -3,
+              "y": 62,
+              "z": 5
+            },
+            "durationMs": 133
+          },
+          {
+            "t": 760,
+            "kind": "observation",
+            "turn": 3,
+            "text": "Arrived at (-3, 62, 5)."
+          },
+          {
+            "t": 788,
+            "kind": "llm_call",
+            "turn": 4,
+            "model": "mock-llm",
+            "prompt": "Gather 2 × cobblestone."
+          },
+          {
+            "t": 834,
+            "kind": "llm_response",
+            "turn": 4,
+            "text": "Plan: Gather 2 × cobblestone."
+          },
+          {
+            "t": 879,
+            "kind": "world_event",
+            "turn": 4,
+            "name": "block_update",
+            "data": {
+              "action": "grow",
+              "block": "cobblestone"
+            }
+          },
+          {
+            "t": 879,
+            "kind": "action",
+            "turn": 4,
+            "name": "dig",
+            "args": {
+              "x": -3,
+              "y": 62,
+              "z": 5,
+              "item": "cobblestone",
+              "count": 2
+            },
+            "durationMs": 192
+          },
+          {
+            "t": 1071,
+            "kind": "observation",
+            "turn": 4,
+            "text": "Collected 2 × cobblestone."
+          },
+          {
+            "t": 1094,
+            "kind": "llm_call",
+            "turn": 5,
+            "model": "mock-llm",
+            "prompt": "Gather 1 × cobblestone."
+          },
+          {
+            "t": 1160,
+            "kind": "llm_response",
+            "turn": 5,
+            "text": "Plan: Gather 1 × cobblestone."
+          },
+          {
+            "t": 1225,
+            "kind": "world_event",
+            "turn": 5,
+            "name": "block_update",
+            "data": {
+              "action": "grow",
+              "block": "cobblestone"
+            }
+          },
+          {
+            "t": 1225,
+            "kind": "action",
+            "turn": 5,
+            "name": "dig",
+            "args": {
+              "x": -3,
+              "y": 62,
+              "z": 5,
+              "item": "cobblestone",
+              "count": 1
+            },
+            "durationMs": 183
+          },
+          {
+            "t": 1408,
+            "kind": "observation",
+            "turn": 5,
+            "text": "Collected 1 × cobblestone."
+          },
+          {
+            "t": 1429,
+            "kind": "observation",
+            "turn": 5,
+            "text": "Done: Collect 3 cobblestone near (-3, 62, 5). — at (-3, 62, 5), inventory: 3 × cobblestone."
+          }
+        ]
+      }
+    },
+    {
+      "id": "chat-03",
+      "goal": "Say \"hello minecraft\" in chat.",
+      "seed": 0,
+      "agent": "mock",
+      "status": "pass",
+      "pass": true,
+      "turns": 3,
+      "maxTurns": 3,
+      "llmCalls": 3,
+      "actions": 3,
+      "durationMs": 699,
+      "errors": [],
+      "checks": [
+        {
+          "type": "chat_contains",
+          "pass": true,
+          "message": "chat contains \"hello minecraft\"",
+          "details": {
+            "text": "hello minecraft",
+            "caseSensitive": false,
+            "messages": 1
+          }
+        }
+      ],
+      "checksPassed": 1,
+      "checksTotal": 1,
+      "score": 1,
+      "trace": {
+        "meta": {
+          "type": "meta",
+          "version": 1,
+          "agent": "mock",
+          "task": "chat-03",
+          "startedAt": "2026-01-01T00:00:00.000Z",
+          "seed": 0
+        },
+        "events": [
+          {
+            "t": 0,
+            "kind": "llm_call",
+            "turn": 1,
+            "model": "mock-llm",
+            "prompt": "Survey the world around (-2.66, 64, -2.85)."
+          },
+          {
+            "t": 49,
+            "kind": "llm_response",
+            "turn": 1,
+            "text": "Plan: Survey the world around (-2.66, 64, -2.85)."
+          },
+          {
+            "t": 97,
+            "kind": "action",
+            "turn": 1,
+            "name": "move",
+            "args": {
+              "x": -2.66,
+              "y": 64,
+              "z": -2.85
+            },
+            "durationMs": 113
+          },
+          {
+            "t": 210,
+            "kind": "observation",
+            "turn": 1,
+            "text": "Surveyed the area around (-2.66, 64, -2.85)."
+          },
+          {
+            "t": 210,
+            "kind": "world_event",
+            "turn": 1,
+            "name": "time_change",
+            "data": {
+              "time": "day"
+            }
+          },
+          {
+            "t": 232,
+            "kind": "llm_call",
+            "turn": 2,
+            "model": "mock-llm",
+            "prompt": "Move toward (0, 64, 0)."
+          },
+          {
+            "t": 290,
+            "kind": "llm_response",
+            "turn": 2,
+            "text": "Plan: Move toward (0, 64, 0)."
+          },
+          {
+            "t": 347,
+            "kind": "action",
+            "turn": 2,
+            "name": "move",
+            "args": {
+              "x": 0,
+              "y": 64,
+              "z": 0
+            },
+            "durationMs": 184
+          },
+          {
+            "t": 531,
+            "kind": "observation",
+            "turn": 2,
+            "text": "Arrived at (0, 64, 0)."
+          },
+          {
+            "t": 553,
+            "kind": "llm_call",
+            "turn": 3,
+            "model": "mock-llm",
+            "prompt": "Send chat message: \"hello minecraft\"."
+          },
+          {
+            "t": 590,
+            "kind": "llm_response",
+            "turn": 3,
+            "text": "Plan: Send chat message: \"hello minecraft\"."
+          },
+          {
+            "t": 627,
+            "kind": "action",
+            "turn": 3,
+            "name": "chat",
+            "args": {
+              "text": "hello minecraft"
+            },
+            "durationMs": 44
+          },
+          {
+            "t": 671,
+            "kind": "observation",
+            "turn": 3,
+            "text": "Chat message sent."
+          },
+          {
+            "t": 699,
+            "kind": "observation",
+            "turn": 3,
+            "text": "Done: Say \"hello minecraft\" in chat. — at (0, 64, 0)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "tight-04",
+      "goal": "Walk to (1, 70, 1), take 1 stick and say \"done\" in chat.",
+      "seed": 0,
+      "agent": "mock",
+      "status": "fail",
+      "pass": false,
+      "turns": 2,
+      "maxTurns": 2,
+      "llmCalls": 2,
+      "actions": 2,
+      "durationMs": 553,
+      "errors": [],
+      "checks": [
+        {
+          "type": "final_position",
+          "pass": true,
+          "message": "at (1, 70, 1)",
+          "details": {
+            "expected": {
+              "x": 1,
+              "y": 70,
+              "z": 1
+            },
+            "actual": {
+              "x": 1,
+              "y": 70,
+              "z": 1
+            },
+            "tolerance": 0.000001
+          }
+        },
+        {
+          "type": "has_item",
+          "pass": false,
+          "message": "missing stick: has 0, needs 1",
+          "details": {
+            "item": "stick",
+            "expected": 1,
+            "actual": 0
+          }
+        },
+        {
+          "type": "chat_contains",
+          "pass": false,
+          "message": "no chat message contains \"done\" (0 messages)",
+          "details": {
+            "text": "done",
+            "caseSensitive": false,
+            "messages": 0
+          }
+        }
+      ],
+      "checksPassed": 1,
+      "checksTotal": 3,
+      "score": 0.3333,
+      "trace": {
+        "meta": {
+          "type": "meta",
+          "version": 1,
+          "agent": "mock",
+          "task": "tight-04",
+          "startedAt": "2026-01-01T00:00:00.000Z",
+          "seed": 0
+        },
+        "events": [
+          {
+            "t": 0,
+            "kind": "llm_call",
+            "turn": 1,
+            "model": "mock-llm",
+            "prompt": "Survey the world around (-1.66, 70, -1.85)."
+          },
+          {
+            "t": 49,
+            "kind": "llm_response",
+            "turn": 1,
+            "text": "Plan: Survey the world around (-1.66, 70, -1.85)."
+          },
+          {
+            "t": 97,
+            "kind": "action",
+            "turn": 1,
+            "name": "move",
+            "args": {
+              "x": -1.66,
+              "y": 70,
+              "z": -1.85
+            },
+            "durationMs": 113
+          },
+          {
+            "t": 210,
+            "kind": "observation",
+            "turn": 1,
+            "text": "Surveyed the area around (-1.66, 70, -1.85)."
+          },
+          {
+            "t": 210,
+            "kind": "world_event",
+            "turn": 1,
+            "name": "time_change",
+            "data": {
+              "time": "day"
+            }
+          },
+          {
+            "t": 232,
+            "kind": "llm_call",
+            "turn": 2,
+            "model": "mock-llm",
+            "prompt": "Move toward (1, 70, 1)."
+          },
+          {
+            "t": 290,
+            "kind": "llm_response",
+            "turn": 2,
+            "text": "Plan: Move toward (1, 70, 1)."
+          },
+          {
+            "t": 347,
+            "kind": "action",
+            "turn": 2,
+            "name": "move",
+            "args": {
+              "x": 1,
+              "y": 70,
+              "z": 1
+            },
+            "durationMs": 184
+          },
+          {
+            "t": 531,
+            "kind": "observation",
+            "turn": 2,
+            "text": "Arrived at (1, 70, 1)."
+          },
+          {
+            "t": 553,
+            "kind": "observation",
+            "turn": 2,
+            "text": "Done: Walk to (1, 70, 1), take 1 stick and say \"done\" in chat. — at (1, 70, 1)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "custom-05",
+      "goal": "Walk to (0, 65, 0) and take 1 coal.",
+      "seed": 0,
+      "agent": "mock",
+      "status": "pass",
+      "pass": true,
+      "turns": 4,
+      "maxTurns": 6,
+      "llmCalls": 4,
+      "actions": 4,
+      "durationMs": 1094,
+      "errors": [],
+      "checks": [
+        {
+          "type": "final_position",
+          "pass": true,
+          "message": "at (0, 65, 0)",
+          "details": {
+            "expected": {
+              "x": 0,
+              "y": 65,
+              "z": 0
+            },
+            "actual": {
+              "x": 0,
+              "y": 65,
+              "z": 0
+            },
+            "tolerance": 0.5
+          }
+        },
+        {
+          "type": "has_item",
+          "pass": true,
+          "message": "has 1 × coal (needed 1)",
+          "details": {
+            "item": "coal",
+            "expected": 1,
+            "actual": 1
+          }
+        },
+        {
+          "type": "custom",
+          "pass": true,
+          "message": "state.inventory.coal equals expected value",
+          "details": {
+            "path": "inventory.coal",
+            "actual": 1,
+            "expected": 1
+          }
+        }
+      ],
+      "checksPassed": 3,
+      "checksTotal": 3,
+      "score": 1,
+      "trace": {
+        "meta": {
+          "type": "meta",
+          "version": 1,
+          "agent": "mock",
+          "task": "custom-05",
+          "startedAt": "2026-01-01T00:00:00.000Z",
+          "seed": 0
+        },
+        "events": [
+          {
+            "t": 0,
+            "kind": "llm_call",
+            "turn": 1,
+            "model": "mock-llm",
+            "prompt": "Survey the world around (-2.66, 65, -2.85)."
+          },
+          {
+            "t": 49,
+            "kind": "llm_response",
+            "turn": 1,
+            "text": "Plan: Survey the world around (-2.66, 65, -2.85)."
+          },
+          {
+            "t": 97,
+            "kind": "action",
+            "turn": 1,
+            "name": "move",
+            "args": {
+              "x": -2.66,
+              "y": 65,
+              "z": -2.85
+            },
+            "durationMs": 113
+          },
+          {
+            "t": 210,
+            "kind": "observation",
+            "turn": 1,
+            "text": "Surveyed the area around (-2.66, 65, -2.85)."
+          },
+          {
+            "t": 210,
+            "kind": "world_event",
+            "turn": 1,
+            "name": "time_change",
+            "data": {
+              "time": "day"
+            }
+          },
+          {
+            "t": 232,
+            "kind": "llm_call",
+            "turn": 2,
+            "model": "mock-llm",
+            "prompt": "Move toward (-1.52, 65, -1.67)."
+          },
+          {
+            "t": 290,
+            "kind": "llm_response",
+            "turn": 2,
+            "text": "Plan: Move toward (-1.52, 65, -1.67)."
+          },
+          {
+            "t": 347,
+            "kind": "action",
+            "turn": 2,
+            "name": "move",
+            "args": {
+              "x": -1.52,
+              "y": 65,
+              "z": -1.67
+            },
+            "durationMs": 184
+          },
+          {
+            "t": 531,
+            "kind": "observation",
+            "turn": 2,
+            "text": "Arrived at (-1.52, 65, -1.67)."
+          },
+          {
+            "t": 553,
+            "kind": "llm_call",
+            "turn": 3,
+            "model": "mock-llm",
+            "prompt": "Move toward (0, 65, 0)."
+          },
+          {
+            "t": 590,
+            "kind": "llm_response",
+            "turn": 3,
+            "text": "Plan: Move toward (0, 65, 0)."
+          },
+          {
+            "t": 627,
+            "kind": "action",
+            "turn": 3,
+            "name": "move",
+            "args": {
+              "x": 0,
+              "y": 65,
+              "z": 0
+            },
+            "durationMs": 133
+          },
+          {
+            "t": 760,
+            "kind": "observation",
+            "turn": 3,
+            "text": "Arrived at (0, 65, 0)."
+          },
+          {
+            "t": 788,
+            "kind": "llm_call",
+            "turn": 4,
+            "model": "mock-llm",
+            "prompt": "Gather 1 × coal."
+          },
+          {
+            "t": 834,
+            "kind": "llm_response",
+            "turn": 4,
+            "text": "Plan: Gather 1 × coal."
+          },
+          {
+            "t": 879,
+            "kind": "world_event",
+            "turn": 4,
+            "name": "block_update",
+            "data": {
+              "action": "grow",
+              "block": "coal"
+            }
+          },
+          {
+            "t": 879,
+            "kind": "action",
+            "turn": 4,
+            "name": "dig",
+            "args": {
+              "x": 0,
+              "y": 65,
+              "z": 0,
+              "item": "coal",
+              "count": 1
+            },
+            "durationMs": 192
+          },
+          {
+            "t": 1071,
+            "kind": "observation",
+            "turn": 4,
+            "text": "Collected 1 × coal."
+          },
+          {
+            "t": 1094,
+            "kind": "observation",
+            "turn": 4,
+            "text": "Done: Walk to (0, 65, 0) and take 1 coal. — at (0, 65, 0), inventory: 1 × coal."
+          }
+        ]
+      }
+    }
+  ]
+}

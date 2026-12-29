@@ -1,0 +1,56 @@
+{
+  "defaultMaxTurns": 8,
+  "tasks": [
+    {
+      "id": "wood-01",
+      "goal": "Walk to (4, 64, 3), collect 2 oak_log and say \"logs collected\" in chat.",
+      "maxTurns": 8,
+      "checks": [
+        { "type": "final_position", "x": 4, "y": 64, "z": 3, "tolerance": 0.75 },
+        { "type": "has_item", "item": "oak_log", "count": 2 },
+        { "type": "chat_contains", "text": "logs collected" }
+      ]
+    },
+    {
+      "id": "stone-02",
+      "goal": "Collect 3 cobblestone near (-3, 62, 5).",
+      "maxTurns": 8,
+      "checks": [
+        { "type": "final_position", "x": -3, "y": 62, "z": 5, "tolerance": 0.75 },
+        { "type": "has_item", "item": "cobblestone", "count": 3 }
+      ]
+    },
+    {
+      "id": "chat-03",
+      "goal": "Say \"hello minecraft\" in chat.",
+      "maxTurns": 3,
+      "checks": [
+        { "type": "chat_contains", "text": "hello minecraft", "caseSensitive": false }
+      ]
+    },
+    {
+      "id": "tight-04",
+      "goal": "Walk to (1, 70, 1), take 1 stick and say \"done\" in chat.",
+      "maxTurns": 2,
+      "checks": [
+        { "type": "final_position", "position": { "x": 1, "y": 70, "z": 1 } },
+        { "type": "has_item", "item": "stick", "count": 1 },
+        { "type": "chat_contains", "text": "done" }
+      ]
+    },
+    {
+      "id": "custom-05",
+      "goal": "Walk to (0, 65, 0) and take 1 coal.",
+      "maxTurns": 6,
+      "checks": [
+        { "type": "final_position", "x": 0, "y": 65, "z": 0, "tolerance": 0.5 },
+        { "type": "has_item", "item": "coal", "count": 1 },
+        {
+          "type": "custom",
+          "path": "inventory.coal",
+          "expect": 1
+        }
+      ]
+    }
+  ]
+}

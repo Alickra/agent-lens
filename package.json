@@ -1,0 +1,29 @@
+{
+  "name": "agent-lens",
+  "version": "0.1.0",
+  "description": "Trace recorder, replayer and tiny regression benchmark for LLM Minecraft agents — offline, deterministic, zero dependencies.",
+  "type": "module",
+  "bin": {
+    "agent-lens": "bin/agent-lens.js"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo:timeline": "node bin/agent-lens.js timeline examples/demo.trace.jsonl",
+    "demo:replay": "node bin/agent-lens.js replay examples/demo.trace.jsonl --out examples/replay.html",
+    "demo:run": "node bin/agent-lens.js run examples/tasks.json --agent mock --out examples/demo-report.json"
+  },
+  "files": [
+    "bin",
+    "src",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "license": "MIT"
+}

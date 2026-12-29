@@ -1,0 +1,22 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [20, 22]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: node --test
+      - run: node bin/agent-lens.js timeline examples/demo.trace.jsonl
+      - run: node bin/agent-lens.js replay examples/demo.trace.jsonl --out replay.html
+      - run: node bin/agent-lens.js run examples/tasks.json --agent mock --out report.json
+      - run: node bin/agent-lens.js compare examples/demo-report.json report.json --json
